@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050816;
+  --primary: #00e5ff;
+  --secondary: #7b61ff;
+  --accent: #00ffa3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg);
+  color: #ffffff;
+  overflow-x: hidden;
+  font-feature-settings: "ss01", "cv01";
+}
+
+/* Hide native cursor on devices that support a custom one */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* ---------- Scrollbar ---------- */
+::selection {
+  background: rgba(0, 229, 255, 0.3);
+  color: #fff;
+}
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #050816;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00e5ff, #7b61ff);
+  border-radius: 9px;
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+  .text-gradient-cyan {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  .section-padding {
+    @apply px-5 py-24 sm:px-8 md:px-12 lg:px-20 lg:py-32 xl:px-28;
+  }
+  .container-max {
+    @apply mx-auto w-full max-w-7xl;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .glow-text {
+    text-shadow: 0 0 18px rgba(0, 229, 255, 0.55);
+  }
+  /* animated mesh-gradient background */
+  .mesh-gradient {
+    background:
+      radial-gradient(at 20% 20%, rgba(0, 229, 255, 0.18) 0px, transparent 50%),
+      radial-gradient(at 80% 10%, rgba(123, 97, 255, 0.22) 0px, transparent 50%),
+      radial-gradient(at 70% 80%, rgba(0, 255, 163, 0.15) 0px, transparent 50%),
+      radial-gradient(at 10% 90%, rgba(123, 97, 255, 0.16) 0px, transparent 50%);
+    background-size: 180% 180%;
+    animation: gradient-shift 14s ease infinite;
+  }
+  .conic-border {
+    background:
+      conic-gradient(
+        from var(--angle, 0deg),
+        transparent 0%,
+        #00e5ff 15%,
+        #7b61ff 35%,
+        transparent 55%,
+        #00ffa3 75%,
+        transparent 100%
+      );
+  }
+}
+
+/* Card spotlight follows pointer (set via JS custom props) */
+.spotlight-card {
+  position: relative;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 229, 255, 0.14),
+    transparent 42%
+  );
+  pointer-events: none;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
